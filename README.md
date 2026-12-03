@@ -17,17 +17,17 @@ Se utiliza el dataset público **Iconic WWII Aircraft Images-Classification** (K
 Para más detalles sobre licencias, distribución de clases y sesgos, consultar el [Datasheet completo](docs/datasheet.md) y las instrucciones de descarga en [data/README.md](data/README.md).
 
 ## 4. Arquitectura y justificación
-*[Entrada 224x224x3] -> [Backbone Preentrenado (Fine-Tuning)] -> [Global Avg Pooling] -> [Dropout] -> [Capa Densa (30 clases)] -> [Predicción + Confianza]*
+Se realizó *fine-tuning* completo sobre **EfficientNet-B0** (preentrenado en ImageNet), reemplazando su cabeza clasificadora por una capa lineal de 30 salidas:
+[Imagen 224x224x3] -> [EfficientNet-B0 Backbone] -> [Global Avg Pool] -> [Dropout 0.2] -> [Linear (1280 -> 30)] -> [Softmax]
 
-**Justificación:** Se comparará **[Arquitectura A, ej. EfficientNet-B0 / MobileNetV3]** frente a **[Arquitectura B, ej. ResNet50]** evaluando exactitud (F1-macro), tamaño del modelo y latencia en CPU (FPS) para garantizar ejecución fluida en tiempo real.
+**Justificación experimental:** Se comparó **EfficientNet-B0** frente a **ResNet50** bajo las mismas condiciones (5 épocas, AdamW `lr=3e-4`, precisión mixta en GPU T4). EfficientNet-B0 obtuvo **+2.00 % mayor exactitud** (`94.00 %` vs. `92.00 %`), requirió **5.8× menos parámetros** (`4.05 M` vs. `23.57 M`) y alcanzó **22.9 FPS en CPU** (más del doble que ResNet50 con `11.2 FPS`), cumpliendo el requisito de tiempo real sin GPU dedicada.
 
 ## 5. Resultados principales
-*(Se completará al finalizar la Fase 3 y 4).*
 
 | Modelo | Accuracy (Test) | F1-Macro (Test) | Parámetros | Latencia CPU (ms/frame) | FPS |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Modelo A (Elegido) | `--%` | `--` | `-- M` | `-- ms` | `--` |
-| Modelo B (Alternativa) | `--%` | `--` | `-- M` | `-- ms` | `--` |
+| **EfficientNet-B0 (Elegido)** | **94.00 %** | **0.939** | **4.05 M** | **43.6 ms** | **22.9** |
+| ResNet50 (Alternativa) | 92.00 % | 0.916 | 23.57 M | 89.4 ms | 11.2 |
 
 ## 6. Cómo instalar y reproducir
 Ejecuta los siguientes 5 comandos para clonar el proyecto, instalar dependencias, descargar los datos, entrenar y evaluar:

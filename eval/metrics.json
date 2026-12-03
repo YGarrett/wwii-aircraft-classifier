@@ -1,0 +1,74 @@
+{
+  "efficientnet_b0": {
+    "acc": 94.0,
+    "f1": 0.9388047138047139,
+    "params": 4.045978,
+    "lat_ms": 43.5741662979126,
+    "fps": 22.94937769234852,
+    "train_min": 7.6788688937822975
+  },
+  "resnet50": {
+    "acc": 92.0,
+    "f1": 0.9164502164502165,
+    "params": 23.569502,
+    "lat_ms": 89.4218921661377,
+    "fps": 11.182943860571543,
+    "train_min": 2.509137733777364
+  },
+  "robustez": {
+    "Original": 94.0,
+    "Escala de grises": 88.0,
+    "Baja luz (-40%)": 92.0,
+    "Desenfoque (Blur)": 87.33333333333333
+  },
+  "subgrupos": {
+    "color_count": 100,
+    "color_acc": 93.0,
+    "bw_count": 50,
+    "bw_acc": 96.0,
+    "peores_5_clases": [
+      [
+        "Boeing B-29 Superfortress",
+        0.6666666666666666
+      ],
+      [
+        "Republic P-43 Lancer",
+        0.75
+      ],
+      [
+        "Boeing B-17 Flying Fortress",
+        0.8333333333333334
+      ],
+      [
+        "Seversky P-35",
+        0.8333333333333334
+      ],
+      [
+        "Douglas SBD Dauntless",
+        0.8888888888888888
+      ]
+    ],
+    "mejores_5_clases": [
+      [
+        "North American P51 Mustang",
+        1.0
+      ],
+      [
+        "Northrop P-61 Black Widow",
+        1.0
+      ],
+      [
+        "Republic P-47 Thunderbolt",
+        1.0
+      ],
+      [
+        "Supermarine Spitfire",
+        1.0
+      ],
+      [
+        "Waco CG-4",
+        1.0
+      ]
+    ]
+  }
+}
